@@ -1,0 +1,233 @@
+:root {
+  --bg-page: #FAF7F2;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-subtle: rgba(244, 239, 230, 0.92);
+  --bg-navbar: rgba(255, 255, 255, 0.92);
+  --text-primary: #1E2433;
+  --text-secondary: #5C6475;
+  --border-color: #E8DFD3;
+  --banner-bg: linear-gradient(90deg, #F6E6D8 0%, #FAF0E1 50%, #E6ECFA 100%);
+  --banner-border: #E5D7C3;
+  --summary-bg: rgba(236, 253, 245, 0.92);
+  --summary-border: #A7F3D0;
+  --summary-text: #065F46;
+}
+
+html.dark {
+  --bg-page: #131722;
+  --bg-card: rgba(28, 34, 50, 0.92);
+  --bg-subtle: rgba(22, 27, 40, 0.92);
+  --bg-navbar: rgba(19, 23, 34, 0.92);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-color: #2D3548;
+  --banner-bg: linear-gradient(90deg, #1B2234 0%, #1E263B 50%, #171D2D 100%);
+  --banner-border: #2D3548;
+  --summary-bg: rgba(6, 78, 59, 0.38);
+  --summary-border: #047857;
+  --summary-text: #6EE7B7;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-page) !important;
+    color: var(--text-primary) !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Subtle India Cultural Map Watermark Opacity */
+.india-watermark-img {
+  opacity: 0.14;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+html.dark .india-watermark-img {
+  opacity: 0.07;
+  mix-blend-mode: luminosity;
+}
+
+/* Frosted Translucent CSS-variable utilities */
+.sp-page {
+  background-color: transparent;
+  color: var(--text-primary);
+  transition: color 0.25s ease;
+}
+
+.sp-navbar {
+  background-color: var(--bg-navbar);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.sp-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.sp-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.sp-text {
+  color: var(--text-primary);
+}
+
+.sp-muted {
+  color: var(--text-secondary);
+}
+
+.sp-border {
+  border-color: var(--border-color);
+}
+
+.sp-banner {
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
+  color: var(--text-primary);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.sp-summary {
+  background-color: var(--summary-bg);
+  border: 1px solid var(--summary-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.sp-summary-accent {
+  color: var(--summary-text);
+}
+
+/* Smooth page pop-in animation */
+@keyframes softEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-soft-enter {
+  animation: softEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth Ken Burns motion for EntranceVideo splash */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    transform: scale(1.1) translateY(-1.5%);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 2.8s ease-out forwards;
+}
+
+@keyframes progressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-progress-fill {
+  animation: progressFill 2.4s linear forwards;
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  animation: eqPulse 0.85s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  main {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(92, 100, 117, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 100, 117, 0.45);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #1E2433 !important;
+  }
+}

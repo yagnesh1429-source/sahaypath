@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Deep Navy Rounded Square -->
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <!-- Document Card -->
+  <rect x="13" y="13" width="28" height="36" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="2.2"/>
+  <line x1="19" y1="22" x2="34" y2="22" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="19" y1="29" x2="31" y2="29" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="19" y1="36" x2="27" y2="36" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <!-- Saffron Magnifying Lens -->
+  <circle cx="39" cy="39" r="9.5" fill="#0F172A" fill-opacity="0.7" stroke="#EA580C" stroke-width="3.2"/>
+  <line x1="46" y1="46" x2="53" y2="53" stroke="#EA580C" stroke-width="3.8" stroke-linecap="round"/>
+  <!-- Emerald AI Sparkle -->
+  <path d="M49 11L50.8 15.6L55.4 17.4L50.8 19.2L49 23.8L47.2 19.2L42.6 17.4L47.2 15.6L49 11Z" fill="#10B981"/>
+</svg>
